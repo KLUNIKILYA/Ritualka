@@ -1,0 +1,49 @@
+﻿@page
+@model Ritualka.Pages.ServicesModel
+@{
+    ViewData["Title"] = "Каталог ритуальных товаров";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4">Наш Ассортимент</h1>
+        <p class="lead text-muted">Все необходимое для организации достойных проводов.</p>
+    </div>
+
+    @foreach (var categoryGroup in Model.ProductsByCategory)
+    {
+        <!-- Рисуем охуенный заголовок для каждой категории -->
+        <div class="text-center mt-5 mb-4">
+            <!-- id нужен, чтобы мы могли делать прямые ссылки на категорию, например /Services#Groby -->
+            <h2 class="display-5" id="@categoryGroup.Key.ToString()">@categoryGroup.Key.ToString()</h2>
+            <hr class="w-25 mx-auto">
+        </div>
+
+        <!-- А теперь внутренний цикл, который бежит по ТОВАРАМ внутри этой группы -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var item in categoryGroup)
+            {
+                <div class="col">
+                    <div class="card h-100">
+                        @if (!string.IsNullOrEmpty(item.ImagePath))
+                        {
+                            <img src="@item.ImagePath" class="card-img-top" alt="@item.Name" style="height: 250px; object-fit: cover;">
+                        }
+                        else
+                        {
+                            <img src="https://via.placeholder.com/400x250.png?text=Нет+фото" class="card-img-top" alt="Нет изображения" style="height: 250px; object-fit: cover;">
+                        }
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">@Html.DisplayFor(modelItem => item.Name)</h5>
+                            <p class="card-text flex-grow-1">@Html.DisplayFor(modelItem => item.Description)</p>
+                            <div class="d-flex justify-content-between align-items-center mt-auto pt-3">
+                                <h3 class="mb-0 price-tag">@item.Price.ToString("c")</h3>
+                                <a href="#" class="btn btn-outline-light">Подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

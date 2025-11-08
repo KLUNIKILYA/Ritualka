@@ -1,0 +1,110 @@
+/* --- БАЗА, БЛЯДЬ --- */
+html {
+    font-size: 16px;
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    background-color: #1c1c1c; /* Еще более глубокий черный */
+    color: #e9ecef; /* Слегка приглушенный белый, мягче для глаз */
+    font-family: 'Georgia', 'Times New Roman', Times, serif;
+}
+
+/* --- АКЦЕНТНЫЙ ЦВЕТ - ЗОЛОТО, СУКА! --- */
+h1, h2, h3, h4, h5, .accent-color {
+    color: #c5b358; /* Благородный золотой */
+}
+
+/* --- ШАПКА САЙТА --- */
+.navbar {
+    background-color: rgba(0, 0, 0, 0.85) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #c5b358 !important; /* Золотая линия, блядь! */
+}
+
+.navbar-brand, .nav-link {
+    color: #f8f9fa !important;
+}
+
+    .nav-link:hover, .navbar-brand:hover {
+        color: #c5b358 !important;
+    }
+/* При наведении тоже золото */
+
+/* --- ГЛАВНЫЙ БАННЕР --- */
+.hero-banner {
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 1); /* Более жирная тень для текста */
+}
+
+.hero-overlay {
+    background-color: rgba(0, 0, 0, 0.75); /* Еще темнее подложка, чтобы текст читался идеально */
+    padding: 8rem 0;
+}
+
+/* --- БЛОК С ПРЕИМУЩЕСТВАМИ --- */
+.feature-icon {
+    font-size: 3rem;
+    color: #c5b358;
+    margin-bottom: 1rem;
+}
+
+/* --- НОВЫЕ, ОХУЕННЫЕ КАРТОЧКИ КАТЕГОРИЙ --- */
+.category-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: .5rem;
+    border: 1px solid #495057;
+    transition: transform .3s, box-shadow .3s;
+    height: 250px;
+    background-size: cover;
+    background-position: center;
+}
+
+    .category-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 1rem 3rem rgba(0,0,0,.5);
+    }
+
+    .category-card .card-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+        display: flex;
+        align-items: flex-end;
+        padding: 1.5rem;
+        transition: background .3s;
+    }
+
+    .category-card:hover .card-overlay {
+        background: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.2) 100%);
+    }
+
+    .category-card h4 {
+        color: white;
+        text-shadow: 1px 1px 5px black;
+    }
+
+.footer {
+    background-color: #1a1d20; /* Еще темнее, чем тело, для контраста */
+    color: #6c757d; /* Приглушенный текст, чтобы не бил по глазам */
+    padding: 1rem 0; /* Дадим немного воздуха сверху и снизу */
+    border-top: 1px solid #495057 !important; /* ВОТ ОНА, СУКА! МЕНЯЕМ ЦВЕТ ПОЛОСКИ! */
+}
+
+    .footer a {
+        color: #adb5bd; /* Ссылки в футере тоже делаем светлее */
+        text-decoration: none;
+        transition: color .2s;
+    }
+
+        .footer a:hover {
+            color: #fff; /* При наведении ссылка становится белой */
+        }
+

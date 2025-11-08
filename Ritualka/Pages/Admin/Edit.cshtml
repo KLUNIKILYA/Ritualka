@@ -1,0 +1,68 @@
+﻿@page "{id:int?}"
+@model Ritualka.Pages.Admin.EditModel
+@{
+    ViewData["Title"] = "Редактировать товар";
+}
+
+<h1>Редактировать товар</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Product.Id" />
+
+            <input type="hidden" asp-for="Product.ImagePath" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Product.Name" class="control-label"></label>
+                <input asp-for="Product.Name" class="form-control" />
+                <span asp-validation-for="Product.Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Product.Description" class="control-label"></label>
+                <textarea asp-for="Product.Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Product.Description" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Product.Price" class="control-label"></label>
+                <input asp-for="Product.Price" class="form-control" />
+                <span asp-validation-for="Product.Price" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Product.Category" class="control-label"></label>
+                <select asp-for="Product.Category" asp-items="Html.GetEnumSelectList<Ritualka.Models.ProductCategory>()" class="form-control"></select>
+                <span asp-validation-for="Product.Category" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Текущее изображение</label>
+                @if (!string.IsNullOrEmpty(Model.Product.ImagePath))
+                {
+                    <img src="@Model.Product.ImagePath" class="img-thumbnail" style="max-width: 200px;" />
+                }
+                else
+                {
+                    <p>Нет изображения</p>
+                }
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="UploadedImage" class="control-label">Загрузить новое изображение (оставьте пустым, чтобы не менять)</label>
+                <input asp-for="UploadedImage" class="form-control" />
+                <span asp-validation-for="UploadedImage" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Сохранить" class="btn btn-primary" />
+                <a asp-page="Index" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
